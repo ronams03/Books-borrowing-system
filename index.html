@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="header">
+    <div class="header-content">
+      
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="content-area">
+      <div class="page-header">
+        <h2>Book Borrowing System</h2>
+      </div>
+
+      <div class="borrower-section">
+        <label for="borrower_select">List of Borrowers (Select to add new books):</label>
+        <select id="borrower_select" required>
+          <option value="">-- Choose Borrower --</option>
+        </select>
+      </div>
+
+      <div class="add-book-section">
+        <button type="button" class="btn-primary" onclick="showAddBookModal()">Add Book</button>
+      </div>
+
+      <div class="books-table-container">
+        <table class="books-table">
+          <thead>
+            <tr>
+              <th>Book Title</th>
+              <th>Quantity</th>
+              <th>Author</th>
+              <th>Action (Remove)</th>
+            </tr>
+          </thead>
+          <tbody id="selectedBooksTable">
+          </tbody>
+        </table>
+      </div>
+
+      <div class="total-section">
+        <strong>Total Books: <span id="totalBooks">0</span></strong>
+      </div>
+
+      <div class="borrow-section">
+        <button type="button" class="btn-success" id="borrowBooksBtn" onclick="borrowBooks()" disabled>Borrow Books</button>
+      </div>
+
+      <div id="addBookModal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3>Add Book to Borrow</h3>
+            <span class="close" onclick="closeModal()">&times;</span>
+          </div>
+          <div class="modal-body">
+            <div class="form-field">
+              <label for="book_select">Select Book:</label>
+              <select id="book_select" required>
+                <option value="">-- Choose Book --</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="book_quantity">Quantity:</label>
+              <input type="number" id="book_quantity" min="1" max="1" value="1" required>
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+              <button type="button" class="btn-primary" onclick="addBookToTable()">Add Book</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="alertContainer"></div>
+    </div>
+  </div>
+
+  <script src="js/borrowing.js"></script>
+</body>
+</html>
